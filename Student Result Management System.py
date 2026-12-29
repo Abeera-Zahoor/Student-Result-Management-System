@@ -23,11 +23,16 @@ class StudentManagement:
         print("student added sucssefully!")
 
     def view_student(self):
-        if len(self.students) != 0:
-            for s in self.students:
-                print(f"Student ID: {s['ID']}, Student Name: {s['name']}")
-                print(
-                    f"Subject Physics: {s['subject']['physics']} | Subject Maths: {s['subject']['maths']} | Subject Computer: {s['subject']['computer']}")
+        if not self.students:
+            print("\nNo student records available.")
+            return
+
+        print("\n========== STUDENT RECORDS ==========")
+
+        for s in self.students:
+            print(f"Student ID: {s['ID']}, Student Name: {s['name']}")
+            print(
+                f"Subject Physics: {s['subject']['physics']} | Subject Maths: {s['subject']['maths']} | Subject Computer: {s['subject']['computer']}")
 
     def search_student(self):
         search_id = input("Enter student ID to search").strip()
@@ -65,12 +70,15 @@ class StudentManagement:
                 total = physics + maths + computer
                 per = (total/300) * 100
 
-                print(f"Physics: {physics}/100")
-                print(f"Maths: {maths}/100")
-                print(f"Computer: {computer}/100")
-
-                print(f" Total marks of {s['name']} is: {total} ")
-                print(f"Percentage: {per}%")
+                print("\n========== STUDENT RESULT ==========")
+                print(f"Student Name : {s['name']}")
+                print("-----------------------------------")
+                print(f"Physics      : {physics}/100")
+                print(f"Maths        : {maths}/100")
+                print(f"Computer     : {computer}/100")
+                print("-----------------------------------")
+                print(f"Total Marks  : {total}/300")
+                print(f"Percentage   : {per:.2f}%")
 
                 s["total"] = total
                 s["percentage"] = per
@@ -137,19 +145,25 @@ class StudentManagement:
         print("\n===== STUDENTS SORTED BY PERCENTAGE =====")
 
         for s in sorted_students:
-            print(s["ID"], s["name"], s["percentage"], "%")
+            print(f"ID         : {s['ID']}")
+            print(f"Name       : {s['name']}")
+            print(f"Percentage : {s['percentage']:.2f}%")
 
     def menu(self):
         while True:
-            print("1. add student")
-            print("2. view all students")
-            print("3. search student")
-            print("4. calculate result")
-            print("5. show topper student")
-            print("6. sort student by marks")
-            print("7. exit")
+            print("\n===================================")
+            print("      STUDENT RESULT SYSTEM")
+            print("===================================")
+            print("1. Add Student")
+            print("2. View All Students")
+            print("3. Search Student")
+            print("4. Calculate Result")
+            print("5. Show Topper")
+            print("6. Sort Students by Percentage")
+            print("7. Exit")
+            print("-----------------------------------")
 
-            choice = input("Enter your choice!")
+            choice = input("Enter your choice: ")
 
             if choice == "1":
                 self.add_student()
@@ -164,9 +178,10 @@ class StudentManagement:
             elif choice == "6":
                 self.sort_students()
             elif choice == "7":
+                print("\nThank you for using Student Result System!")
                 break
             else:
-                print("Invalid choice. Please try again.")
+                print("\nInvalid choice. Please try again.")
 
 
 student_system = StudentManagement()
